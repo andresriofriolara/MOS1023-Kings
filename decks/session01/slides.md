@@ -2,9 +2,7 @@
 
 <div class="eyebrow">MOS 1023B · SESSION 1</div>
 
-# Introduction to Accounting and Finance
-
-<div class="lead">Why accounting and finance matter</div>
+# Why accounting and finance matter
 <div class="author">Andres Riofrío-Lara<br>King's University College · Western University</div>
 
 ---
