@@ -1,0 +1,386 @@
+/* King's University College theme for reveal.js (MOS 1023)
+   File: shared/css/kings-theme.css
+   Top-right logo · bottom-left footer · bottom-right controls · top-left minute clock
+*/
+
+/* ===== Brand & system tokens ===== */
+:root{
+  /* Brand palette
+     Headings/links: Pantone 3308 → #034638
+     Bullets/markers: Pantone 268 → #582C83
+  */
+  --brand-primary: #034638;  /* headings, links, step numbers, panel headers */
+  --brand-accent:  #582C83;  /* bullets/markers */
+  --muted:         #6B7280;  /* secondary text */
+
+  /* Text & surfaces */
+  --bg:      #ffffff;
+  --fg:      #000000;
+  --code-bg: #f6f8fa;
+
+  /* Fonts */
+  --font-sans: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Noto Sans", "Liberation Sans", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* Logo (top-right) */
+  --logo-top: 12px;
+  --logo-right: 18px;
+  --logo-width: 120px;
+  --logo-height: 32px;
+  --logo-url: url("../images/logo.png");
+
+  /* Clock (top-left) */
+  --clock-top: 12px;
+  --clock-left: 22px;
+  --clock-bg: rgba(255,255,255,.85);
+  --clock-fg: #111315;
+  --clock-radius: 10px;
+  --clock-padding: 6px 10px;
+  --clock-shadow: 0 2px 10px rgba(0,0,0,.05);
+  --clock-font: 14px/1 var(--font-sans);
+
+  /* Footer text (override per deck) */
+  --footer-text: "King's University College • A. Riofrío-Lara";
+}
+
+/* Always light, regardless of OS setting */
+html{ color-scheme: light; }
+
+/* ===== Typography ===== */
+.reveal,
+.reveal p,
+.reveal li,
+.reveal h1, .reveal h2, .reveal h3,
+.reveal h4, .reveal h5, .reveal h6,
+.reveal blockquote,
+.reveal table, .reveal th, .reveal td,
+.reveal small, .reveal figcaption{
+  font-family: var(--font-sans) !important;
+  color: var(--fg);
+}
+
+/* Body text justification (code/math stay left-aligned) */
+.reveal p,
+.reveal li,
+.reveal blockquote,
+.reveal table td,
+.reveal figcaption,
+.reveal small{
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+}
+.reveal pre,
+.reveal code,
+.reveal kbd,
+.reveal samp,
+.reveal .katex,
+.reveal .MathJax,
+.reveal .math{
+  text-align: left;
+  hyphens: none;
+}
+.reveal code, .reveal pre, .reveal kbd, .reveal samp{
+  font-family: var(--font-mono) !important;
+}
+
+/* ===== Base ===== */
+.reveal .slides{ background: var(--bg); }
+.reveal h1{ font-weight: 800; letter-spacing: .01em; }
+.reveal h2{ font-weight: 700; }
+.reveal h3{ font-weight: 600; }
+.reveal h1, .reveal h2, .reveal h3{ color: var(--brand-primary); }
+
+.reveal a{
+  color: var(--brand-primary);
+  text-decoration: none;
+  border-bottom: 2px solid color-mix(in srgb, var(--brand-primary) 45%, transparent);
+}
+.reveal a:hover{ border-bottom-color: var(--brand-primary); }
+
+.reveal ul, .reveal ol{ margin-block: .6em .2em; }
+.reveal li{ margin: .18em 0; }
+.reveal ul li::marker,
+.reveal ol li::marker{ color: var(--brand-accent); }
+
+.reveal pre code{
+  background: var(--code-bg);
+  display: block;
+  padding: .8em 1em;
+  border-radius: 8px;
+  line-height: 1.35;
+  color: #1a1a1a;
+}
+
+/* Secondary/muted text */
+.reveal .slides .muted,
+.reveal figcaption,
+.reveal small,
+.reveal .notes,
+.reveal .footer,
+.reveal .byline{
+  color: var(--muted) !important;
+}
+
+/* ===== Title slide ===== */
+.reveal .title-slide{
+  display: grid;
+  place-content: center;
+  min-height: 100%;
+  text-align: center;
+}
+.reveal .title-slide h1{
+  color: #111827 !important;   /* near-black hero title */
+  font-size: 3.2em;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: .01em;
+  margin: 0 0 .2em 0;
+  max-width: 20ch;
+  text-align: center;
+}
+.reveal .title-slide .subtitle{
+  display: block;
+  font-size: 1.15em;
+  color: var(--muted);
+  font-weight: 400;
+  margin: 0 0 1.8rem;
+}
+
+/* ===== Chrome: footer, logo, clock, controls ===== */
+.reveal .slides::after{
+  content: var(--footer-text);
+  position: fixed;
+  left: 24px;
+  right: 96px;   /* keep clear of the controls */
+  bottom: 24px;
+  font-size: 14px;
+  color: var(--muted);
+  z-index: 9997;
+}
+
+.reveal .slides::before{
+  content: "";
+  position: fixed;
+  top: var(--logo-top);
+  right: var(--logo-right);
+  width: var(--logo-width);
+  height: var(--logo-height);
+  background: var(--logo-url) right/contain no-repeat;
+  opacity: .95;
+  z-index: 9998;
+  pointer-events: none;
+}
+
+/* Clock element is created by shared/js/clock.js */
+.kings-clock{
+  position: fixed;
+  top: var(--clock-top);
+  left: var(--clock-left);
+  z-index: 9999;
+  background: var(--clock-bg);
+  color: var(--clock-fg);
+  border-radius: var(--clock-radius);
+  padding: var(--clock-padding);
+  box-shadow: var(--clock-shadow);
+  font: var(--clock-font);
+  letter-spacing: .02em;
+  user-select: none;
+}
+.kings-clock.hidden{ display: none; }
+
+.reveal .controls{
+  position: fixed;
+  right: 16px;
+  left: auto !important;
+  bottom: 16px;
+  top: auto !important;
+  transform: none !important;
+  z-index: 10000;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+@media print{
+  .reveal .slides::after{ opacity: .6; }
+  .kings-clock{ display: none !important; }
+}
+
+/* ===== Layout helpers ===== */
+
+/* Two columns */
+.reveal .cols{ display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+@media (max-width:1080px){ .reveal .cols{ grid-template-columns: 1fr; } }
+
+/* Images: fit and centre (slides without .slide-heading) */
+.reveal section:not(.slide-heading) img{
+  display: block;
+  margin: 0 auto;
+  max-width: 85vw;
+  max-height: 60vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Centre any media on X and Y */
+.reveal .media-xy{
+  display: grid;
+  place-items: center;
+  min-height: 62vh;
+  padding: .25rem 0;
+}
+
+/* Size presets */
+.reveal img.img-lg{ max-width: 85vw; max-height: 75vh; }
+.reveal img.img-md{ max-width: 70vw; max-height: 50vh; }
+.reveal img.img-sm,
+.reveal img.mindmap{ max-width: 60vw; max-height: 42vh; }
+.reveal .mindmap-slide .media-xy{ min-height: 68vh; }
+
+/* .slide-heading: big title with a two-up image band
+   <section class="slide-heading">
+     <h2>Title</h2>
+     <div class="cols"><img src="..."><img src="..."></div>
+   </section>
+   Variants: .tight and .closer pull the images up to the title;
+   .diagram (optionally with .closer) for one large centred image. */
+.reveal section.slide-heading h1{
+  font-size: calc(var(--r-heading1-size, 2.5em) * 2);
+  line-height: 1.05;
+}
+.reveal section.slide-heading h2{
+  font-size: calc(var(--r-heading2-size, 1.9em) * 2);
+  line-height: 1.05;
+  margin: 0 0 .35em 0;
+}
+.reveal section.slide-heading h3{
+  font-size: calc(var(--r-heading3-size, 1.5em) * 2);
+  line-height: 1.1;
+}
+.reveal section.slide-heading .cols{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  justify-items: center;
+  align-items: center;
+  place-content: center;
+  gap: 2rem;
+  height: 50vh;
+  padding-bottom: 1rem;
+}
+.reveal section.slide-heading .cols img{
+  max-height: 30vh;
+  max-width: 38vw;
+  width: auto;
+  object-fit: contain;
+}
+
+.reveal section.slide-heading.tight h1{ margin-bottom: .25em; }
+.reveal section.slide-heading.tight .cols{ height: 42vh; gap: 1.25rem; }
+.reveal section.slide-heading.tight .cols img{ max-height: 26vh; max-width: 34vw; }
+
+.reveal section.slide-heading.closer h1{ margin-bottom: .15em; }
+.reveal section.slide-heading.closer .cols{ height: 32vh; gap: 1rem; }
+.reveal section.slide-heading.closer .cols img{ max-height: 22vh; max-width: 32vw; }
+
+.reveal section.slide-heading.diagram .media-xy{ min-height: 56vh; }
+.reveal section.slide-heading.diagram img{ max-height: 40vh; max-width: 70vw; }
+.reveal section.slide-heading.diagram.closer .media-xy{ min-height: 48vh; }
+.reveal section.slide-heading.diagram.closer img{ max-height: 38vh; max-width: 68vw; }
+
+@media (max-width:900px){
+  .reveal section.slide-heading .cols{ grid-template-columns: 1fr; height: auto; min-height: 40vh; }
+  .reveal section.slide-heading .cols img{ max-height: 28vh; max-width: 70vw; }
+}
+
+/* Panels: boxed tables, e.g. a mini balance sheet */
+.reveal .panels{
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap: 16px;
+  align-items: start;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.reveal .panel{
+  border: 1px solid #c9ced6;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0,0,0,.05);
+  background: #fff;
+}
+.reveal .panel .panel-hd{ background: var(--brand-primary); color: #fff; padding: 10px 14px; font-weight: 700; }
+.reveal .panel .panel-bd{ padding: 14px; }
+.reveal .panel table{
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 8px;
+  font-family: var(--font-mono);
+}
+.reveal .panel th{ text-align: left; color: #5b6573; font-weight: 600; }
+.reveal .panel td{ color: #111; }
+.reveal .panel td:last-child{ text-align: right; }
+
+/* Step cards in a three-column grid */
+.g62-wrap{ max-width: 1200px; margin: 10px auto 0; padding: 4px 0; }
+.g62{ display: grid; grid-template-columns: repeat(3,1fr); gap: clamp(12px,2.2vw,22px); align-items: stretch; }
+.g62-card{
+  position: relative;
+  border: 1px solid rgba(0,0,0,.08);
+  border-radius: 14px;
+  background: rgba(255,255,255,.66);
+  box-shadow: 0 1px 6px rgba(0,0,0,.06);
+  padding: clamp(12px,1.8vw,16px) clamp(12px,2vw,18px);
+  font-size: clamp(18px,2.1vw,26px);
+  line-height: 1.25;
+  min-height: 90px;
+}
+.g62-num{
+  position: absolute;
+  left: clamp(10px,1.4vw,14px);
+  top: clamp(10px,1.2vw,12px);
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  display: grid; place-items: center;
+  font-weight: 800;
+  background: var(--brand-primary); color: #fff;
+  box-shadow: 0 2px 10px rgba(3,70,56,.25);
+}
+@media (max-width:900px){ .g62{ grid-template-columns: 1fr; } }
+
+/* Vertical step list with boxed items and arrows */
+.vsteps-wrap{ max-width: 900px; margin: 14px auto 0; }
+.vsteps{ list-style: none; margin: 0; padding: 0; }
+.vsteps li{
+  position: relative;
+  margin: 14px 0;
+  padding: 14px 16px 14px 64px;
+  border: 1px solid rgba(0,0,0,.08);
+  border-radius: 14px;
+  background: rgba(255,255,255,.66);
+  box-shadow: 0 1px 6px rgba(0,0,0,.06);
+  font-size: clamp(18px,2.0vw,26px);
+  line-height: 1.28;
+}
+.vsteps .num{
+  position: absolute; left: 16px; top: 50%; transform: translateY(-50%);
+  width: 36px; height: 36px; border-radius: 50%;
+  display: grid; place-items: center; font-weight: 800;
+  background: var(--brand-primary); color: #fff;
+  box-shadow: 0 2px 10px rgba(3,70,56,.25);
+}
+.vsteps li:not(:last-child)::after{
+  content: ""; position: absolute; left: 34px; bottom: -24px; width: 2px; height: 22px;
+  background: linear-gradient(to bottom, rgba(0,0,0,.2), rgba(0,0,0,.1));
+}
+.vsteps li:not(:last-child)::before{
+  content: ""; position: absolute; left: 29px; bottom: -28px;
+  border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 8px solid rgba(0,0,0,.25);
+}
+@media (max-width:700px){
+  .vsteps li{ padding-left: 58px; }
+  .vsteps .num{ left: 12px; width: 32px; height: 32px; }
+  .vsteps li:not(:last-child)::after{ left: 30px; }
+  .vsteps li:not(:last-child)::before{ left: 25px; }
+}
