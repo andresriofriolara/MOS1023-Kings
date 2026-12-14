@@ -1,7 +1,11 @@
-<section class="title-slide">
-Semana 1 | Introducción
-<div class="subtitle">Mercados y Riesgos Financieros • <em>Octubre 6, 2026</em></div>
-</section>
+<!-- .slide: class="title-slide" -->
+
+<div class="eyebrow">MOS 1023B · SESSION 1</div>
+
+# Introduction to Accounting and Finance
+
+<div class="lead">Why accounting and finance matter</div>
+<div class="author">Andres Riofrío-Lara<br>King's University College · Western University</div>
 
 ---
 
